@@ -206,6 +206,17 @@ codex:
 - `server.port` or CLI `--port` enables the optional Phoenix LiveView dashboard and JSON API at
   `/`, `/api/v1/state`, `/api/v1/<issue_identifier>`, and `/api/v1/refresh`.
 
+### Claude Code backend
+
+- Config: set `agent.backend: claude` (default `codex`). Optional `agent.claude_command` (default `claude`),
+  `agent.claude_model` and `agent.claude_permission_mode` (default `bypassPermissions`; any `claude --permission-mode` value).
+- Each turn runs `claude -p <prompt> --output-format stream-json --verbose` in the issue workspace. The first turn
+  creates a session id and later turns `--resume` it, so the agent keeps its context across continuation turns.
+- `codex.turn_timeout_ms` also bounds the silence interval of a Claude turn; the `codex.command`, approval and sandbox
+  settings are not used by this backend.
+- No tracker tools are injected: the agent uses its own tools (for example `gh`) to update the tracker. Token usage from
+  Claude's result messages is accumulated per work item and shown in the dashboard. SSH workers are not supported yet.
+
 ### Linear adapter profile
 
 - Config: use `tracker.kind: linear` with `tracker.provider.endpoint` (default
