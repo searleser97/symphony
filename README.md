@@ -1,3 +1,13 @@
+> **This is a fork of [openai/symphony](https://github.com/openai/symphony)** that adds:
+> - a **Claude Code agent backend** (`agent.backend: claude`), and
+> - a **GitHub Projects (v2) tracker** (`tracker.kind: github_project`) that schedules on the board's *Status* column,
+>   with GitHub's native "blocked by" dependencies.
+>
+> See [elixir/docs/claude_and_github_project.md](elixir/docs/claude_and_github_project.md) (quick start) and the example
+> [elixir/WORKFLOW.github-project.claude.example.md](elixir/WORKFLOW.github-project.claude.example.md).
+> Everything else is upstream. Same caveat as upstream: engineering preview for trusted environments; agents run with all
+> permissions and your GitHub login.
+
 # Symphony
 
 Symphony turns project work into isolated, autonomous implementation runs, allowing teams to manage
