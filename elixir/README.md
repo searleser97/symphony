@@ -262,6 +262,21 @@ codex:
   credentials and provider authentication aliases from the Codex child, and leaves raw tool access
   limited by that token's GitHub permissions.
 
+### GitHub Projects adapter
+
+- Config: use `tracker.kind: github_project` with `tracker.provider.owner` (user or organization),
+  `owner_type` (`user` or `organization`, default `user`), `project_number`, an optional `repos` allow-list
+  (the board may span repositories) and optional `token` (defaults to `GITHUB_TOKEN`; it needs the `project`
+  scope). Set `active_states` and `terminal_states` to names from the board's **Status** field, for example
+  `Todo`, `In Progress`, `Rework`, `Merging` and `Done`.
+- Reads and identity: the board's issue cards are the work items and the `Status` column is their state.
+  `issue.id` is the board item id, `issue.identifier` is `<repo>-<number>`, a closed issue always counts as
+  terminal, and draft items and pull requests on the board are ignored.
+- Blockers: GitHub's native "blocked by" relation populates `blocked_by`. A `Todo` card waits until its blockers
+  are closed or in a terminal column; cards that are already running keep running.
+- Tools: the adapter injects none. Agents use `gh` (or the GitHub API) to move cards, comment and open pull
+  requests, with whatever the environment's GitHub login allows.
+
 ### Jira Cloud adapter
 
 - Config: use `tracker.kind: jira` with provider `base_url`, `email`, `api_token`, and required
